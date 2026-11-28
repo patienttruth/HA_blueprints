@@ -1869,6 +1869,8 @@ actions:
 
                     event: "{{ wait.trigger.payload_json }}"
                     type: "{{event['type']}}"
+                    # re-evaluate the custom filter against this update (templates can read `event`)
+                    custom_filter: !input custom_filter
 
                     initial_severity: "{{severity}}"
                     old_objects: "{{objects}}"
